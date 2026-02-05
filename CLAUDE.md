@@ -11,6 +11,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Run tests**: `make test`
 - **Build docs**: `make docs` or `make docs-serve` (local development)
 
+### Python Script Execution
+
+**IMPORTANT**: When executing Python scripts, you MUST use `uv run` instead of `python` or `python3`. This ensures scripts run in the correct environment with proper dependencies.
+
+- ✅ **Correct**: `uv run python script.py` or `uv run -m module.name`
+- ❌ **Incorrect**: `python script.py` or `python3 script.py`
+
+Examples:
+- Run a script: `uv run python test_decorator.py`
+- Run a module: `uv run -m pydantic_ai_examples.bank_support`
+- Run pytest: `uv run pytest tests/test_agent.py -v`
+
 ### Single Test Commands
 
 - **Run specific test**: `uv run pytest tests/test_agent.py::test_function_name -v`
@@ -130,6 +142,14 @@ uv run mkdocs build  # or mkdocs serve
 ## Best Practices
 
 This is the list of best practices for working with the codebase.
+
+### File Creation
+
+**IMPORTANT**: Unless explicitly requested by the user, do NOT create new markdown (.md) files or test scripts to answer questions. Provide explanations directly in the conversation instead of creating demonstration files.
+
+- ❌ **Incorrect**: Creating `example_demo.py` or `explanation.md` files without user request
+- ✅ **Correct**: Explaining concepts directly in the conversation
+- ✅ **Exception**: Only create files when the user explicitly asks for them
 
 ### Rename a class
 

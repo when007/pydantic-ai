@@ -1,0 +1,28 @@
+# Cursor Rules for Pydantic AI
+
+## Python Script Execution
+
+**REQUIRED**: When executing Python scripts, you MUST use `uv run` instead of `python` or `python3`. This ensures scripts run in the correct environment with proper dependencies.
+
+- ✅ **Correct**: `uv run python script.py` or `uv run -m module.name`
+- ❌ **Incorrect**: `python script.py` or `python3 script.py`
+
+Examples:
+- Run a script: `uv run python test_decorator.py`
+- Run a module: `uv run -m pydantic_ai_examples.bank_support`
+- Run pytest: `uv run pytest tests/test_agent.py -v`
+
+## Project Context
+
+This is a uv workspace project. All Python execution should go through `uv run` to ensure:
+1. Correct Python version (as specified in `.python-version`)
+2. Proper dependency resolution from `uv.lock`
+3. Isolated environment management
+
+## File Creation
+
+**IMPORTANT**: Unless explicitly requested by the user, do NOT create new markdown (.md) files or test scripts to answer questions. Provide explanations directly in the conversation instead of creating demonstration files.
+
+- ❌ **Incorrect**: Creating `example_demo.py` or `explanation.md` files without user request
+- ✅ **Correct**: Explaining concepts directly in the conversation
+- ✅ **Exception**: Only create files when the user explicitly asks for them
